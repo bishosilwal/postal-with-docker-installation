@@ -1,0 +1,61 @@
+version: 2
+
+postal:
+  web_hostname: postal.smartbotsupport.com
+  web_protocol: https
+  smtp_hostname: postal.smartbotsupport.com
+
+main_db:
+  host: mysql
+  username: postal
+  password: postalpassword
+  database: postal
+
+message_db:
+  host: mysql
+  username: postal
+  password: postalpassword
+  prefix: postal
+
+mysql:
+  host: mysql
+  username: postal
+  password: postalpassword
+  database: postal
+
+rabbitmq:
+  host: rabbitmq
+  username: postal
+  password: postalpassword
+
+dns:
+  mx_records:
+    - postal.smartbotsupport.com
+  spf_include: spf.postal.smartbotsupport.com
+  return_path_domain: rp.postal.smartbotsupport.com
+  route_domain: routes.postal.smartbotsupport.com
+  track_domain: track.postal.smartbotsupport.com
+
+smtp:
+  force_ipv4: true
+  disable_ipv6: true
+  host: 127.0.0.1
+  port: 25
+  username:
+  password:
+  from_name: Postal
+  from_address: postal.smartbotsupport.com
+
+smtp_server:
+  auth_required: false
+  default_bind_address: "0.0.0.0"
+  delivery_method: lmtp
+  lmtp_host: dovecot
+  lmtp_port: 24
+  tls_enabled: true
+  tls_certificate_path: /config/ssl/fullchain.pem
+  tls_private_key_path: /config/ssl/privkey.pem
+
+rails:
+  secret_key: a671b4045ea4c2aa6ae1201343e3c346222f3a2ff81bb817fc2891afe0dfce8ecceb1b10a872548eec023b9beb1011896325449dcdae635b50870e49d21b608dd913430acbb6ce2ba1530cbaee723f71a494852f3ee950dde6a182e5398e7c93ecb498e3a1a4f6d9f1235dd8afeaad3e984ef8485c701510863414b58d3f1f5a
+
